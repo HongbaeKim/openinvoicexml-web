@@ -50,7 +50,7 @@ export const appDict: Record<
     shareNeeds: "Teile deine Integrationswünsche →",
     statusHeading: "Aktueller Stand",
     statusNote:
-      "Die 5 Phasen oben beschreiben die Open-Source-Engine. Die kostenlosen Werkzeuge „Rechnung erstellen“ und „Rechnung prüfen“ auf dieser Website nutzen sie bereits. Eine gehostete Version für Freiberufler und kleine Unternehmen ist geplant (Beta-Programm oben).",
+      "Die 5 Phasen oben beschreiben die Open-Source-Engine. Die kostenlosen Werkzeuge „Rechnung erstellen“ und „Rechnung prüfen“ auf dieser Website nutzen sie bereits.",
     faqHeading: "Häufige Fragen",
   },
   en: {
@@ -76,7 +76,7 @@ export const appDict: Record<
     shareNeeds: "Share your needs →",
     statusHeading: "Where things stand",
     statusNote:
-      "The 5 phases above describe the open-source engine. The free tools \"Create an invoice\" and \"Validate an invoice\" on this website already use it. A hosted version for freelancers and small businesses is planned (beta program above).",
+      "The 5 phases above describe the open-source engine. The free tools \"Create an invoice\" and \"Validate an invoice\" on this website already use it.",
     faqHeading: "FAQ",
   },
 };

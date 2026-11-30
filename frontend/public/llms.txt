@@ -32,9 +32,6 @@ engine for these formats and a free website that uses it. No account is needed.
 ## Developer resources
 
 - [API documentation](https://api.openinvoicexml.com/api/docs/): the validation API used by the website (OpenAPI).
-- [For developers](https://openinvoicexml.com/developer): tell us what you would build with the engine.
-- [Beta program](https://openinvoicexml.com/beta): sign up for the planned hosted version for freelancers and small
-  businesses.
 
 ## Optional
 

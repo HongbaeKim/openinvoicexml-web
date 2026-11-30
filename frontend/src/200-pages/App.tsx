@@ -64,6 +64,7 @@ export function App(): JSX.Element {
           </ul>
         </section>
 
+        {/* Sign-ups paused (17), 2026-11-30. 
         <section>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:items-stretch">
             <div className="flex flex-col rounded-[10px] border border-border bg-surface p-5">
@@ -88,6 +89,7 @@ export function App(): JSX.Element {
             </div>
           </div>
         </section>
+        */}
 
         <section>
           <h2 className="mb-4 text-xl text-text">{t.statusHeading}</h2>
