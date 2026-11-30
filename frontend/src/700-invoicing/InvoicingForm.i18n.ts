@@ -65,6 +65,14 @@ export const invoicingFormDict: Record<
     ibanLabel: string;
     bicLabel: string;
     accountNameLabel: string;
+    accountNameHint: string;
+    ibanMissing: string;
+    ibanFormat: string;
+    ibanCountry: (country: string) => string;
+    ibanLength: (country: string, expected: number, actual: number) => string;
+    ibanChecksum: string;
+    bicFormat: string;
+    accountNameMissing: string;
 
     totalsHeading: string;
     netTotal: string;
@@ -166,6 +174,16 @@ export const invoicingFormDict: Record<
     ibanLabel: "IBAN",
     bicLabel: "BIC",
     accountNameLabel: "Kontoinhaber",
+    accountNameHint:
+      "Name genau wie bei der Bank hinterlegt: Banken gleichen ihn bei Überweisungen mit der IBAN ab (Empfängerüberprüfung).",
+    ibanMissing: "IBAN fehlt.",
+    ibanFormat: "IBAN: nur Buchstaben und Ziffern, beginnend mit Ländercode und zwei Prüfziffern (z. B. DE12…).",
+    ibanCountry: (country) => `IBAN: unbekannter Ländercode „${country}“.`,
+    ibanLength: (country, expected, actual) =>
+      `IBAN: Eine IBAN aus ${country} hat ${expected} Zeichen, eingegeben sind ${actual}.`,
+    ibanChecksum: "IBAN: Die Prüfziffern stimmen nicht. Bitte auf Tippfehler prüfen.",
+    bicFormat: "BIC: 8 oder 11 Buchstaben und Ziffern (z. B. COBADEFFXXX). Das Feld kann auch leer bleiben.",
+    accountNameMissing: "Kontoinhaber fehlt.",
 
     totalsHeading: "Summen",
     netTotal: "Netto",
@@ -272,6 +290,16 @@ export const invoicingFormDict: Record<
     ibanLabel: "IBAN",
     bicLabel: "BIC",
     accountNameLabel: "Account holder",
+    accountNameHint:
+      "The name exactly as registered with the bank: banks match it against the IBAN for transfers (Verification of Payee).",
+    ibanMissing: "IBAN is missing.",
+    ibanFormat: "IBAN: letters and digits only, starting with the country code and two check digits (e.g. DE12…).",
+    ibanCountry: (country) => `IBAN: unknown country code "${country}".`,
+    ibanLength: (country, expected, actual) =>
+      `IBAN: an IBAN from ${country} has ${expected} characters; you entered ${actual}.`,
+    ibanChecksum: "IBAN: the check digits don't match. Please check for typos.",
+    bicFormat: "BIC: 8 or 11 letters and digits (e.g. COBADEFFXXX). You can also leave it empty.",
+    accountNameMissing: "Account holder is missing.",
 
     totalsHeading: "Totals",
     netTotal: "Net",

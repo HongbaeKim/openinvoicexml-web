@@ -23,6 +23,7 @@ import {
 } from "./compute-invoice";
 import { draftName, parseDraft, serializeDraft } from "./draft";
 import { parseGeneratedXml } from "./parse-generated-xml";
+import { bicValid, ibanProblem } from "./payment-checks";
 
 const FIELD_INPUT_CLASS =
   "w-full rounded-md border border-border bg-bg px-[0.7rem] py-[0.6rem] text-text";
@@ -168,10 +169,46 @@ export function InvoicingForm(props: { intro?: ReactNode }): JSX.Element {
     });
   }
 
+  // Bank transfer fields (SEPA): IBAN and account holder required, BIC optional. Checked here, in the browser.
+  const iban = ibanProblem(values.iban);
+  const ibanMessage =
+    iban === null
+      ? null
+      : iban.kind === "missing"
+        ? t.ibanMissing
+        : iban.kind === "format"
+          ? t.ibanFormat
+          : iban.kind === "country"
+            ? t.ibanCountry(iban.country)
+            : iban.kind === "length"
+              ? t.ibanLength(iban.country, iban.expected, iban.actual)
+              : t.ibanChecksum;
+  const bicMessage = bicValid(values.bic) ? null : t.bicFormat;
+  const accountNameMessage = values.accountName.trim() === "" ? t.accountNameMissing : null;
+  const paymentIssues: ValidationIssue[] = [
+    ...(ibanMessage ? [{ code: "BT-84", severity: "error" as const, message: ibanMessage, path: "paymentMeans.iban" }] : []),
+    ...(accountNameMessage
+      ? [{ code: "BT-85", severity: "error" as const, message: accountNameMessage, path: "paymentMeans.accountName" }]
+      : []),
+    ...(bicMessage ? [{ code: "BT-86", severity: "error" as const, message: bicMessage, path: "paymentMeans.bic" }] : []),
+  ];
+  // The browser blocks the submit with the same text as long as a field is invalid.
+  const ibanInput = useRef<HTMLInputElement>(null);
+  const bicInput = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    ibanInput.current?.setCustomValidity(iban === null || iban.kind === "missing" ? "" : (ibanMessage ?? ""));
+    bicInput.current?.setCustomValidity(bicMessage ?? "");
+  }, [iban, ibanMessage, bicMessage]);
+
   function handleSubmit(event: FormEvent<HTMLFormElement>): void {
     event.preventDefault();
     setOpenMessage(null);
     clearResult();
+    if (paymentIssues.length > 0) {
+      // Local errors: nothing is made or sent.
+      setResult({ xml: null, issues: paymentIssues });
+      return;
+    }
     const generated = generateInvoiceXml(invoice);
     if (generated.xml === null) {
       // Local errors: nothing is sent.
@@ -754,32 +791,50 @@ export function InvoicingForm(props: { intro?: ReactNode }): JSX.Element {
             <section className={SECTION_CLASS}>
               <h2 className="mb-4 text-xl text-text">{t.paymentHeading}</h2>
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <Field id="inv-iban" label={t.ibanLabel} optionalLabel={t.optionalLabel} className="sm:col-span-2">
+                <Field id="inv-iban" label={t.ibanLabel} required className="sm:col-span-2">
                   <input
+                    ref={ibanInput}
                     className={FIELD_INPUT_CLASS}
                     id="inv-iban"
+                    required
                     maxLength={34}
+                    aria-invalid={values.iban !== "" && iban !== null}
+                    aria-describedby={values.iban !== "" && iban !== null ? "inv-iban-error" : undefined}
                     value={values.iban}
                     onChange={(e) => setField("iban", e.target.value.replace(/\s+/g, "").toUpperCase())}
                   />
+                  {values.iban !== "" && ibanMessage && (
+                    <p id="inv-iban-error" className="mt-1 mb-0 text-xs text-danger">
+                      {ibanMessage}
+                    </p>
+                  )}
                 </Field>
-                <Field id="inv-bic" label={t.bicLabel} optionalLabel={t.optionalLabel}>
-                  <input
-                    className={FIELD_INPUT_CLASS}
-                    id="inv-bic"
-                    maxLength={11}
-                    value={values.bic}
-                    onChange={(e) => setField("bic", e.target.value.toUpperCase())}
-                  />
-                </Field>
-                <Field id="inv-accountName" label={t.accountNameLabel} optionalLabel={t.optionalLabel}>
+                <Field id="inv-accountName" label={t.accountNameLabel} required hint={t.accountNameHint}>
                   <input
                     className={FIELD_INPUT_CLASS}
                     id="inv-accountName"
+                    required
                     maxLength={200}
                     value={values.accountName}
                     onChange={(e) => setField("accountName", e.target.value)}
                   />
+                </Field>
+                <Field id="inv-bic" label={t.bicLabel} optionalLabel={t.optionalLabel}>
+                  <input
+                    ref={bicInput}
+                    className={FIELD_INPUT_CLASS}
+                    id="inv-bic"
+                    maxLength={11}
+                    aria-invalid={bicMessage !== null}
+                    aria-describedby={bicMessage ? "inv-bic-error" : undefined}
+                    value={values.bic}
+                    onChange={(e) => setField("bic", e.target.value.replace(/\s+/g, "").toUpperCase())}
+                  />
+                  {bicMessage && (
+                    <p id="inv-bic-error" className="mt-1 mb-0 text-xs text-danger">
+                      {bicMessage}
+                    </p>
+                  )}
                 </Field>
               </div>
             </section>
