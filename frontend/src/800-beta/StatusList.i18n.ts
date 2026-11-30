@@ -73,7 +73,7 @@ export const phasesDict: Record<Lang, Phase[]> = {
         "Performance-Tests",
         "Dokumentation",
       ],
-      status: "progress",
+      status: "done",
     },
     {
       title: "Phase 5.2 — Refactoring & Release",
@@ -86,7 +86,7 @@ export const phasesDict: Record<Lang, Phase[]> = {
         "Entwicklerdokumentation & Mitwirken",
         "v1.0.0-Release",
       ],
-      status: "upcoming",
+      status: "done",
     },
   ],
   en: [
@@ -143,7 +143,7 @@ export const phasesDict: Record<Lang, Phase[]> = {
       period: "Oct 2026",
       description: "Full automated test suite, security review, and documentation.",
       subItems: ["Full test suite", "Security review", "Performance testing", "Documentation"],
-      status: "progress",
+      status: "done",
     },
     {
       title: "Phase 5.2 — Refactoring & Release",
@@ -156,7 +156,7 @@ export const phasesDict: Record<Lang, Phase[]> = {
         "Dev docs & contributing",
         "v1.0.0 release",
       ],
-      status: "upcoming",
+      status: "done",
     },
   ],
 };

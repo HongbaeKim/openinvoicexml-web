@@ -22,8 +22,6 @@ export const appDict: Record<
     buildTitle: string;
     buildDescription: string;
     shareNeeds: string;
-    statusHeading: string;
-    statusNote: string;
     faqHeading: string;
   }
 > = {
@@ -48,9 +46,6 @@ export const appDict: Record<
     buildTitle: "Entwickler:innen",
     buildDescription: "Mit OpenInvoiceXML entwickeln",
     shareNeeds: "Teile deine Integrationswünsche →",
-    statusHeading: "Aktueller Stand",
-    statusNote:
-      "Die 5 Phasen oben beschreiben die Open-Source-Engine. Die kostenlosen Werkzeuge „Rechnung erstellen“ und „Rechnung prüfen“ auf dieser Website nutzen sie bereits.",
     faqHeading: "Häufige Fragen",
   },
   en: {
@@ -74,9 +69,6 @@ export const appDict: Record<
     buildTitle: "Developers",
     buildDescription: "Build with OpenInvoiceXML",
     shareNeeds: "Share your needs →",
-    statusHeading: "Where things stand",
-    statusNote:
-      "The 5 phases above describe the open-source engine. The free tools \"Create an invoice\" and \"Validate an invoice\" on this website already use it.",
     faqHeading: "FAQ",
   },
 };

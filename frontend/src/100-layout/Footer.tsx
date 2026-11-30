@@ -58,6 +58,11 @@ export function Footer(): JSX.Element {
                 {t.impressum}
               </Link>
             </li>
+            <li>
+              <Link className="text-text-muted no-underline hover:underline" href="/changelog">
+                {t.changelog}
+              </Link>
+            </li>
           </ul>
         </div>
 

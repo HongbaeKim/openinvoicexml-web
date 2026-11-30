@@ -16,6 +16,9 @@ export const routes: Record<string, Route> = {
   "/impressum": {
     component: lazy(() => import("../200-pages/Impressum").then((m) => ({ default: m.Impressum }))),
   },
+  "/changelog": {
+    component: lazy(() => import("../200-pages/Changelog").then((m) => ({ default: m.Changelog }))),
+  },
   // Sign-ups paused (17), 2026-11-30. 
   /*
   "/beta": {
