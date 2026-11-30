@@ -5,6 +5,10 @@ export const appDict: Record<
   {
     metaTitle: string;
     metaDescription: string;
+    toolsIntro: string;
+    toolsFree: string;
+    createButton: string;
+    validateButton: string;
     today: string;
     todayFormat: string;
     future: string;
@@ -26,7 +30,11 @@ export const appDict: Record<
   de: {
     metaTitle: "openinvoicexml — Elektronische Rechnungen aus Deutschland, Open Source",
     metaDescription:
-      "Eine Open-Source-Engine für XRechnung und Factur-X/ZUGFeRD-E-Rechnungen. Melde dich für das Beta-Programm einer gehosteten Version für Freiberufler und kleine Unternehmen an, oder hilf als Entwickler:in mit.",
+      "Kostenlos und ohne Anmeldung: XRechnung im Browser erstellen oder eine E-Rechnung (XRechnung, Factur-X/ZUGFeRD) mit den offiziellen Prüfprogrammen prüfen. Mit der Open-Source-Engine OpenInvoiceXML.",
+    toolsIntro: "Erstelle eine XRechnung im Browser oder prüfe eine vorhandene E-Rechnung.",
+    toolsFree: "Beide Werkzeuge sind kostenlos und ohne Anmeldung nutzbar.",
+    createButton: "Rechnung erstellen →",
+    validateButton: "Rechnung prüfen →",
     today: "Heute",
     todayFormat: "PDF",
     future: "2028",
@@ -35,20 +43,24 @@ export const appDict: Record<
     freeOpenSource: "Kostenlos & Open Source",
     intro: "Bereite dich auf Deutschlands B2B E-Rechnungspflicht 2028 vor.",
     createInvoicesTitle: "Freiberufler, Kleinunternehmen & NGOs",
-    createInvoicesDescription: "Elektronische Rechnungen erstellen",
+    createInvoicesDescription: "Frühen Zugang zur geplanten gehosteten Version erhalten",
     joinBeta: "Am Beta-Programm teilnehmen →",
     buildTitle: "Entwickler:innen",
     buildDescription: "Mit OpenInvoiceXML entwickeln",
     shareNeeds: "Teile deine Integrationswünsche →",
     statusHeading: "Aktueller Stand",
     statusNote:
-      "Die 5 Phasen oben decken die Open-Source-Engine selbst ab. Der gehostete Webdienst (das Beta-Programm oben) folgt nach der Veröffentlichung der Engine.",
+      "Die 5 Phasen oben beschreiben die Open-Source-Engine. Die kostenlosen Werkzeuge „Rechnung erstellen“ und „Rechnung prüfen“ auf dieser Website nutzen sie bereits. Eine gehostete Version für Freiberufler und kleine Unternehmen ist geplant (Beta-Programm oben).",
     faqHeading: "Häufige Fragen",
   },
   en: {
     metaTitle: "openinvoicexml — German e-invoicing, open source",
     metaDescription:
-      "An open-source engine for XRechnung and Factur-X/ZUGFeRD e-invoices. Join the beta program for a hosted version built for freelancers and small businesses, or help shape it as a developer.",
+      "Free, no registration: create an XRechnung in your browser or check an e-invoice (XRechnung, Factur-X/ZUGFeRD) with the official validators. Built on the open-source OpenInvoiceXML engine.",
+    toolsIntro: "Create an XRechnung in your browser, or check an existing e-invoice.",
+    toolsFree: "Both tools are free and need no registration.",
+    createButton: "Create an invoice →",
+    validateButton: "Validate an invoice →",
     today: "Today",
     todayFormat: "PDF",
     future: "2028",
@@ -57,14 +69,14 @@ export const appDict: Record<
     freeOpenSource: "Free & Open Source",
     intro: "Prepare for Germany's 2028 B2B e-invoicing law.",
     createInvoicesTitle: "Freelancers, Small Businesses & NGOs",
-    createInvoicesDescription: "Create Electronic Invoices",
+    createInvoicesDescription: "Get early access to the planned hosted version",
     joinBeta: "Join the Beta Program →",
     buildTitle: "Developers",
     buildDescription: "Build with OpenInvoiceXML",
     shareNeeds: "Share your needs →",
     statusHeading: "Where things stand",
     statusNote:
-      "The 5 phases above cover the open-source engine itself. The hosted web service (the beta program above) follows after the engine's release.",
+      "The 5 phases above describe the open-source engine. The free tools \"Create an invoice\" and \"Validate an invoice\" on this website already use it. A hosted version for freelancers and small businesses is planned (beta program above).",
     faqHeading: "FAQ",
   },
 };

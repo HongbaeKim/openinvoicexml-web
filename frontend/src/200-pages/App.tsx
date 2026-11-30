@@ -15,6 +15,25 @@ export function App(): JSX.Element {
     <>
       <Header />
       <main className="mx-auto max-w-[720px] space-y-10 px-5 pt-12 pb-20">
+        <section className="text-center">
+          <p className="mb-1 text-[1.05rem] text-text">{t.toolsIntro}</p>
+          <p className="mb-5 text-sm text-text-muted">{t.toolsFree}</p>
+          <div className="flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
+            <Link
+              className="inline-block rounded-md bg-accent px-[1.4rem] py-[0.7rem] font-semibold text-accent-text no-underline hover:opacity-90"
+              href="/invoicing"
+            >
+              {t.createButton}
+            </Link>
+            <Link
+              className="inline-block rounded-md border border-accent px-[1.4rem] py-[0.7rem] font-semibold text-accent no-underline hover:opacity-90"
+              href="/validate"
+            >
+              {t.validateButton}
+            </Link>
+          </div>
+        </section>
+
         <section>
           <div className="flex flex-wrap items-center justify-center gap-3 text-center">
             <div className="rounded-[10px] border border-border bg-surface px-5 py-4">

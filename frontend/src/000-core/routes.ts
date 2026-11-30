@@ -25,13 +25,11 @@ export const routes: Record<string, Route> = {
     ),
   },
   "/invoicing": {
-    noindex: true,
     component: lazy(() =>
       import("../700-invoicing/InvoicingPage").then((m) => ({ default: m.InvoicingPage })),
     ),
   },
   "/validate": {
-    noindex: true,
     component: lazy(() =>
       import("../700-invoicing/validate/ValidatePage").then((m) => ({ default: m.ValidatePage })),
     ),

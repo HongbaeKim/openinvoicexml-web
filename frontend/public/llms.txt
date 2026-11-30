@@ -1,0 +1,42 @@
+# OpenInvoiceXML
+
+> Free, open-source tools for German electronic invoices (E-Rechnung). Create an XRechnung in the browser or check an
+> existing e-invoice with the official validators. Funded by the Prototype Fund. The website is in German and English.
+
+From 2028, domestic B2B invoices in Germany must be structured electronic invoices. OpenInvoiceXML is an open-source
+engine for these formats and a free website that uses it. No account is needed.
+
+## Free online tools
+
+- [Create an invoice](https://openinvoicexml.com/invoicing): fill in a form and download an XRechnung (UBL XML) or a
+  hybrid PDF/A-3 with the XRechnung embedded. Generated locally in the browser; the invoice is only sent to the server
+  for the optional check with KoSIT and Mustang. Preview: standard invoices in euro with 19 % or 7 % VAT. Drafts can
+  be saved as a file and opened again.
+- [Validate an invoice](https://openinvoicexml.com/validate): check an existing e-invoice with KoSIT, Mustang and
+  veraPDF. Supported: XRechnung as UBL or CII XML (up to 5 MB), Factur-X/ZUGFeRD PDF and PDF with embedded XRechnung
+  (up to 10 MB). The file and the report are not stored.
+
+## Supported standards
+
+- XRechnung 3.x (EN 16931 CIUS for Germany): UBL 2.1 and UN/CEFACT CII
+- Factur-X / ZUGFeRD (EN16931 and XRECHNUNG profiles) as PDF/A-3 with embedded CII
+- Hybrid PDF/A-3 with embedded XRechnung UBL
+
+## Open-source engine
+
+- [openinvoicexml on GitHub](https://github.com/HongbaeKim/openinvoicexml): TypeScript library, Apache-2.0. Generates
+  XRechnung UBL and CII XML, hybrid PDF/A-3 and Factur-X/ZUGFeRD PDFs from a structured invoice; output validated
+  against KoSIT, veraPDF and Mustang. Runs in Node.js and in the browser.
+- [Website source on GitHub](https://github.com/HongbaeKim/openinvoicexml-web): this website, Apache-2.0.
+
+## Developer resources
+
+- [API documentation](https://api.openinvoicexml.com/api/docs/): the validation API used by the website (OpenAPI).
+- [For developers](https://openinvoicexml.com/developer): tell us what you would build with the engine.
+- [Beta program](https://openinvoicexml.com/beta): sign up for the planned hosted version for freelancers and small
+  businesses.
+
+## Optional
+
+- [Privacy notice](https://openinvoicexml.com/privacy)
+- [Imprint](https://openinvoicexml.com/impressum)
