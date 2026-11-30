@@ -28,6 +28,8 @@ export const privacyDict: Record<
     howLong: string;
     serverLogsHeading: string;
     serverLogs: string;
+    usageHeading: string;
+    usage: string[];
     deviceHeading: string;
     device: string;
     yourRightsHeading: string;
@@ -58,7 +60,7 @@ export const privacyDict: Record<
     developerFeedback:
       "Entwickler-Feedback-Formular: dein Name oder Unternehmensname, deine E-Mail-Adresse und deine Rolle — diese Angaben sind erforderlich. Optional: was du bauen möchtest und ob du kontaktiert werden möchtest, sobald diese Funktionen verfügbar sind. Bei „Sonstiges“ speichern wir außerdem deinen kurzen Freitext, dazu den Zeitpunkt der Absendung und deine Einwilligung.",
     noAccounts:
-      "Das sind die Daten, die wir dauerhaft in unserer Datenbank speichern. Es gibt keine Benutzerkonten oder Logins. Zusätzlich entstehen technische Server-Protokolle (siehe unten). Rechnungsinhalte speichern wir nicht: Rechnungen, die du mit openinvoicexml erstellst, werden in deinem Browser erzeugt und bleiben auf deinem eigenen Gerät. Nur wenn du die optionale Prüfung nutzt (nächste Abschnitte), wird eine Rechnung kurz an unseren Server gesendet und dort nicht gespeichert. Auf deinem Gerät speichert die Seite nur Einstellungen (siehe „Daten auf deinem Gerät“).",
+      "Das sind die Daten, die wir dauerhaft in unserer Datenbank speichern. Es gibt keine Benutzerkonten oder Logins. Zusätzlich entstehen technische Server-Protokolle und Nutzungszähler (siehe unten). Rechnungsinhalte speichern wir nicht: Rechnungen, die du mit openinvoicexml erstellst, werden in deinem Browser erzeugt und bleiben auf deinem eigenen Gerät. Nur wenn du die optionale Prüfung nutzt (nächste Abschnitte), wird eine Rechnung kurz an unseren Server gesendet und dort nicht gespeichert. Auf deinem Gerät speichert die Seite nur Einstellungen (siehe „Daten auf deinem Gerät“).",
     voluntary:
       "Die Angabe dieser Daten ist freiwillig; ohne sie können wir dich aber nicht benachrichtigen oder kontaktieren.",
     invoiceCheckHeading: "Optionale Prüfung einer Rechnung (KoSIT und Mustang)",
@@ -99,6 +101,13 @@ export const privacyDict: Record<
     serverLogsHeading: "Server-Protokolle",
     serverLogs:
       "Wenn du diese Seite besuchst oder ein Formular absendest, protokolliert unser Webserver automatisch deine IP-Adresse, Datum und Uhrzeit, die angeforderte Adresse mit Methode, den Status, die Referrer-Angabe und den User-Agent deines Browsers. Unser Backend protokolliert IP-Adresse, Zeit, Methode, Adresse und Status der Anfrage sowie bei Prüfungen ein kurzes Ergebnis wie „geprüft“ oder „abgelehnt“. Wir nutzen diese Protokolle ausschließlich für den sicheren Betrieb der Seite — zum Beispiel, um Missbrauch zu erkennen und zu begrenzen, wie oft ein Formular abgesendet werden kann. Rechtsgrundlage ist unser berechtigtes Interesse am sicheren Betrieb der Website (Art. 6 Abs. 1 lit. f DSGVO). Die Protokolldateien werden nach Größe rotiert, mit bis zu 3 Dateien à 10 MB je konfiguriertem Protokollstrom; ältere Einträge werden überschrieben, wie lange das dauert, hängt vom Datenaufkommen ab. Die Protokolle werden nicht mit deinen Anmeldedaten zusammengeführt.",
+    usageHeading: "Nutzungszähler",
+    usage: [
+      "Um zu sehen, wie oft openinvoicexml genutzt wird, zählen wir vier Aktionen: eine Rechnung erstellen, eine XML-Datei herunterladen, eine PDF-Datei herunterladen und eine Datei auf der Seite „Rechnung prüfen“ prüfen. Bei jeder dieser Aktionen sendet dein Browser eine kurze Anfrage ohne Inhalt an unseren Server, zum Beispiel an /api/usage/invoice_created.",
+      "Unser Webserver schreibt dafür nur das Datum und den Namen der Aktion in eine eigene Datei, zum Beispiel „2026-11-30 invoice_created“. Rechnungsinhalte, IP-Adressen, Uhrzeiten, Cookies oder Kennungen werden in dieser Datei nicht gespeichert, und auf deinem Gerät wird dafür nichts gespeichert. Gezählte Anfragen erscheinen nicht in den normalen Server-Protokollen.",
+      "Um Missbrauch zu verringern, begrenzt unser Webserver, wie viele solcher Anfragen pro IP-Adresse möglich sind; dafür wird deine IP-Adresse kurz im Arbeitsspeicher des Webservers verarbeitet. Abgelehnte Anfragen (zum Beispiel zu viele in kurzer Zeit) werden wie andere Anfragen mit IP-Adresse, Uhrzeit und Adresse in den Server-Protokollen festgehalten (siehe „Server-Protokolle“). Wie jede Anfrage an diese Seite läuft auch diese über Cloudflare (siehe „Cloudflare“).",
+      "Sendet dein Browser „Global Privacy Control“ oder „Do Not Track“, sendet die Seite diese Anfragen nicht. Die Datei bewahren wir auf, solange wir openinvoicexml betreiben; wir werten daraus nur Tages- und Gesamtsummen aus. Rechtsgrundlage ist unser berechtigtes Interesse, zu erkennen, ob und wie oft der Dienst genutzt wird, und die Zählung vor Missbrauch zu schützen (Art. 6 Abs. 1 lit. f DSGVO).",
+    ],
     deviceHeading: "Daten auf deinem Gerät",
     device:
       "Die Seite speichert in deinem Browser (localStorage) nur deine Spracheinstellung und, falls du sie wählst, die Einstellung zur zusätzlichen Prüfung von Rechnungen. Diese Werte werden nicht an uns gesendet. Rechnungsentwürfe speichert die Seite nicht im Browser: Ein Entwurf ist eine JSON-Datei, die du selbst herunterlädst und aufbewahrst.",
@@ -143,7 +152,7 @@ export const privacyDict: Record<
     developerFeedback:
       "Developer feedback form: your name or company name, your email address, and your role — these are required. Optional: what you'd like to build, and whether you'd like to be contacted when these features are available. If you choose \"other\", we also store your short free text, plus the time of submission and your consent.",
     noAccounts:
-      "This is the data we keep permanently in our database. There are no user accounts or logins. In addition, technical server logs are created (see below). We don't store invoice contents: invoices you create with openinvoicexml are generated in your browser and stay on your own device. Only if you use the optional check (next sections) is an invoice sent briefly to our server, where it isn't stored. On your device, the site stores only settings (see \"Data on your device\").",
+      "This is the data we keep permanently in our database. There are no user accounts or logins. In addition, technical server logs and usage counters are created (see below). We don't store invoice contents: invoices you create with openinvoicexml are generated in your browser and stay on your own device. Only if you use the optional check (next sections) is an invoice sent briefly to our server, where it isn't stored. On your device, the site stores only settings (see \"Data on your device\").",
     voluntary:
       "Providing this data is voluntary; without it we can't notify or contact you.",
     invoiceCheckHeading: "Optional invoice check (KoSIT and Mustang)",
@@ -183,6 +192,13 @@ export const privacyDict: Record<
     serverLogsHeading: "Server logs",
     serverLogs:
       "When you visit this site or submit a form, our web server automatically records your IP address, the date and time, the requested address with its method, the status, the referrer and your browser's user agent. Our backend records the IP address, time, method, address and status of the request and, for checks, a short outcome such as \"validated\" or \"rejected\". We use these logs only to run the site securely — for example, to detect abuse and to limit how often a form can be submitted. The legal basis is our legitimate interest in operating a secure website (Art. 6(1)(f) GDPR). Log files are size-rotated, with up to 3 files of 10 MB per configured log stream; older entries are overwritten, and how long that takes depends on traffic. Logs are not combined with your signup data.",
+    usageHeading: "Usage counters",
+    usage: [
+      "To see how often openinvoicexml is used, we count four actions: creating an invoice, downloading an XML file, downloading a PDF file, and checking a file on the \"Validate an invoice\" page. For each of these actions your browser sends a short request with no content to our server, for example to /api/usage/invoice_created.",
+      "For this, our web server writes only the date and the name of the action to a separate file, for example \"2026-11-30 invoice_created\". No invoice contents, IP addresses, times of day, cookies or identifiers are stored in this file, and nothing is stored on your device for it. Counted requests do not appear in the normal server logs.",
+      "To reduce abuse, our web server limits how many of these requests each IP address can make; for this, your IP address is processed briefly in the web server's memory. Rejected requests (for example, too many in a short time) are recorded in the server logs like other requests, with IP address, time and address (see \"Server logs\"). Like every request to this site, these requests pass through Cloudflare (see \"Cloudflare\").",
+      "If your browser sends \"Global Privacy Control\" or \"Do Not Track\", the site does not send these requests. We keep the file for as long as we operate openinvoicexml and only use it for daily and overall totals. The legal basis is our legitimate interest in knowing whether and how often the service is used and in protecting the counting against abuse (Art. 6(1)(f) GDPR).",
+    ],
     deviceHeading: "Data on your device",
     device:
       "The site stores only your language setting and, if you choose it, the setting for the additional invoice check in your browser (localStorage). These values are not sent to us. The site does not store invoice drafts in the browser: a draft is a JSON file that you download and keep yourself.",

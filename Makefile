@@ -34,10 +34,12 @@ deploy-frontend:
 
 # Creates the git-ignored local nginx files from their .example versions, only when missing, so an
 # existing real configuration is never overwritten. nginx.conf mounts both; Docker would create a
-# directory in place of a missing file.
+# directory in place of a missing file. Also creates the usage-log/ directory (15(8)), mode 700, so Docker
+# never creates it as root.
 local-config:
 	test -f nginx/private-allow.conf || cp nginx/private-allow.conf.example nginx/private-allow.conf
 	test -f nginx/private-gate.conf || cp nginx/private-gate.conf.example nginx/private-gate.conf
+	test -d usage-log || mkdir -m 700 usage-log
 
 deploy-nginx: local-config
 	docker compose --profile production up -d nginx

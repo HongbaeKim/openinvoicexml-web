@@ -268,6 +268,23 @@ so the client's preference can influence which common cipher is selected.
   → limits how many connections are open at the same time
   ```
 
+### Usage counters (`POST /api/usage/<event>`)
+
+Four events (`invoice_created`, `xml_downloaded`, `pdf_downloaded`, `invoice_validated`), sent by the browser
+(`countUsage()` in `frontend/src/000-core/api.ts`; nothing with Global Privacy Control or Do Not Track). nginx answers
+`204` itself; nothing reaches the backend.
+
+- Limits: `api_usage` per IP 30/min, `burst=20`; `api_usage_total` site-wide 120/min, `burst=60` (bounds log growth to
+  about 4.7 MB per day under sustained abuse). Over a limit: `429`. Other methods: `403`. Unknown event: `404`.
+- The regex location ends in `try_files` → named location `@usage_count`, which returns `204` and writes the line.
+  A plain `return` would run in the rewrite phase, before `limit_req`, and skip the limits.
+- The dedicated log (`/var/log/nginx/usage/usage.log`, host `usage-log/`, mode 700, git-ignored) holds only
+  `YYYY-MM-DD event` (Berlin date, `TZ=Europe/Berlin` in the container): no IP, time of day, user agent, referrer or
+  query string. Counted requests are not in the normal access log; rejected ones are, like any request.
+- `client_max_body_size 1k` rejects a larger body that declares its size (`Content-Length`) with `413`. It does not
+  cap a chunked body: nginx reads and discards it, and the request is counted like one without a body. The body is
+  never logged or stored.
+
 ## Request size & timeouts
 
 - `client_max_body_size 256k;` is the server-level default. The validation routes override it where needed:

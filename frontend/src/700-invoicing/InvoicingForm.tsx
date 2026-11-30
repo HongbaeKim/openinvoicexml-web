@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent, type JSX, type ReactNode } from "react";
 import { generateInvoiceXml, type Invoice, type ValidationIssue } from "openinvoicexml/browser";
-import { postBytes } from "../000-core/api";
+import { countUsage, postBytes } from "../000-core/api";
 import { useTranslation } from "../000-core/i18n";
 import { invoicingFormDict } from "./InvoicingForm.i18n";
 import { IssueList } from "./shared/IssueList";
@@ -180,7 +180,15 @@ export function InvoicingForm(props: { intro?: ReactNode }): JSX.Element {
     }
     const bytes = new TextEncoder().encode(generated.xml);
     setResult({ xml: generated.xml, bytes, invoice, issues: generated.issues });
+    countUsage("invoice_created");
     if (check) void validate(bytes);
+  }
+
+  // Every XML download button (verified, not checked, anyway, without check) goes through here. The draft save
+  // uses downloadBytes directly and is not counted.
+  function downloadXml(bytes: Uint8Array<ArrayBuffer>): void {
+    downloadBytes(bytes, downloadName(values.id), "application/xml");
+    countUsage("xml_downloaded");
   }
 
   async function validate(bytes: Uint8Array<ArrayBuffer>): Promise<void> {
@@ -829,7 +837,7 @@ export function InvoicingForm(props: { intro?: ReactNode }): JSX.Element {
                 <ValidationResult
                   state={validation}
                   downloadName={downloadName(values.id)}
-                  onDownload={() => downloadBytes(result.bytes, downloadName(values.id), "application/xml")}
+                  onDownload={() => downloadXml(result.bytes)}
                   onRetry={() => void validate(result.bytes)}
                 />
               ) : result.xml !== null ? (
@@ -839,7 +847,7 @@ export function InvoicingForm(props: { intro?: ReactNode }): JSX.Element {
                   <button
                     type="button"
                     className="rounded-md bg-accent px-[1.4rem] py-[0.7rem] font-semibold text-accent-text"
-                    onClick={() => downloadBytes(result.bytes, downloadName(values.id), "application/xml")}
+                    onClick={() => downloadXml(result.bytes)}
                   >
                     {t.download} ({downloadName(values.id)})
                   </button>
@@ -866,7 +874,10 @@ export function InvoicingForm(props: { intro?: ReactNode }): JSX.Element {
                 <PdfDownload
                   invoice={result.invoice}
                   filename={downloadName(values.id, "pdf")}
-                  onDownload={(bytes, filename) => downloadBytes(bytes, filename, "application/pdf")}
+                  onDownload={(bytes, filename) => {
+                    downloadBytes(bytes, filename, "application/pdf");
+                    countUsage("pdf_downloaded");
+                  }}
                 />
               )}
               {result.xml !== null && (

@@ -9,6 +9,10 @@ existing file) do not persist invoice contents, uploaded files or validation rep
 operational logs are retained separately, as described in [`SECURITY.md`](SECURITY.md) and the privacy notice. The
 two signup tables below are the only application database tables that persist user-submitted data.
 
+Usage counters are not in the database: nginx appends one line `YYYY-MM-DD event` (Berlin date; events
+`invoice_created`, `xml_downloaded`, `pdf_downloaded`, `invoice_validated`) per counted action to
+`usage-log/usage.log` on the host, nothing else. See [`SECURITY.md`](SECURITY.md) ("Usage counters").
+
 Two independent tables, one per signup form, plain Postgres, no separate migration tool
 (`db/*.sql` auto-runs on first boot — see `docker-compose.yml`).
 

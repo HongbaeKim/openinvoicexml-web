@@ -101,6 +101,15 @@ export function Privacy(): JSX.Element {
         </section>
 
         <section>
+          <h2 className="mb-4 text-xl text-text">{t.usageHeading}</h2>
+          {t.usage.map((paragraph) => (
+            <p key={paragraph} className="mb-3">
+              {paragraph}
+            </p>
+          ))}
+        </section>
+
+        <section>
           <h2 className="mb-4 text-xl text-text">{t.deviceHeading}</h2>
           <p>{t.device}</p>
         </section>

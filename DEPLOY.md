@@ -32,6 +32,9 @@ make local-config
 - `nginx/private-allow.conf`: IP addresses allowed through the access gate.
 - `nginx/private-gate.conf`: the gate itself. The example is open (no restriction); to restrict the preview pages
   and the check API, put `include /etc/nginx/private-allow.conf;` and `deny all;` in it.
+- `usage-log/` (mode 700): nginx writes the usage counter log `usage-log/usage.log` there. Never delete or truncate
+  the file while nginx runs; to start a new one, rename it and run `docker compose --profile production exec nginx
+  nginx -s reopen`.
 
 ## Build and start
 

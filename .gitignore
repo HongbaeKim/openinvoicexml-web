@@ -155,5 +155,7 @@ frontend/dist-staging/
 nginx/private-allow.conf
 nginx/private-gate.conf
 /frontend/dist-new/
+# Usage counter log (15(8)), written by nginx
+/usage-log/
 
 /internal/

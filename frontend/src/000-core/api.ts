@@ -15,6 +15,28 @@ const API_BASE =
 // Read-only description of the endpoints below (Swagger UI, served by the backend).
 export const API_DOCS_URL = `${API_BASE}/api/docs/`;
 
+// Usage counters (15(8)): nginx answers these itself and writes only the date and the event name.
+export type UsageEvent = "invoice_created" | "xml_downloaded" | "pdf_downloaded" | "invoice_validated";
+
+/** Adds one to today's counter for this event. Fire and forget: never awaited, never throws, and sends nothing
+ *  else (no body, no cookie, no referrer, no identifier). Sends nothing when the browser asks not to be tracked
+ *  (Global Privacy Control or Do Not Track). */
+export function countUsage(event: UsageEvent): void {
+  try {
+    const nav = navigator as Navigator & { globalPrivacyControl?: boolean };
+    if (nav.globalPrivacyControl === true || nav.doNotTrack === "1") return;
+    void fetch(`${API_BASE}/api/usage/${event}`, {
+      method: "POST",
+      mode: "no-cors",
+      keepalive: true,
+      credentials: "omit",
+      referrerPolicy: "no-referrer",
+    }).catch(() => {});
+  } catch {
+    // statistics must never break the page
+  }
+}
+
 export interface ApiResponse {
   status?: string;
   error?: string;

@@ -1,7 +1,7 @@
 import { useRef, useState, type DragEvent, type JSX } from "react";
 import { Header } from "../../100-layout/Header";
 import { Footer } from "../../100-layout/Footer";
-import { postBytes } from "../../000-core/api";
+import { countUsage, postBytes } from "../../000-core/api";
 import { usePageMeta, useTranslation, type Lang } from "../../000-core/i18n";
 import { busySentence, countsKnown, formatCountdown } from "../shared/busy";
 import { useCountdown, useShowAfter } from "../shared/use-countdown";
@@ -75,7 +75,10 @@ export function ValidatePage(): JSX.Element {
       postBytes("/api/validate/upload", file.bytes, "application/octet-stream", UPLOAD_TIMEOUT_MS),
     ]);
     if (thisRun !== run.current) return;
-    setPhase({ kind: "done", file, state: deriveUploadState(answer, localSha256) });
+    const state = deriveUploadState(answer, localSha256);
+    setPhase({ kind: "done", file, state });
+    // Counted only for a finished check with a verdict; BUSY, UNAVAILABLE, rate limited, INCOMPLETE, ... are not.
+    if (state.kind === "PASS" || state.kind === "FAIL") countUsage("invoice_validated");
   }
 
   function reset(): void {
