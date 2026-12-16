@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Ticket admin — openinvoicexml</title>
+    <link rel="stylesheet" href="/admin/admin.css" />
+    <script src="/admin/admin.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <h1>Ticket admin</h1>
+      <button type="button" id="lock" hidden>Lock</button>
+    </header>
+
+    <form id="unlock">
+      <label for="token">Admin token</label>
+      <input id="token" type="password" autocomplete="off" required minlength="32" />
+      <button type="submit">Unlock</button>
+      <p class="hint">Kept only in this tab (sessionStorage). Read it on the VPS with
+        <code>grep '^ADMIN_TOKEN=' ~/openinvoicexml-web/.env | cut -d= -f2-</code></p>
+    </form>
+
+    <main id="app" hidden>
+      <p class="notice">Pending and rejected tickets and replies are deleted automatically 30 days after they were submitted.</p>
+
+      <section class="filters">
+        <input id="q" type="search" maxlength="200" placeholder="Search title, message, name, email" />
+        <select id="visibility">
+          <option value="">All visibility</option>
+          <option value="pending">Pending</option>
+          <option value="published">Published</option>
+          <option value="rejected">Rejected</option>
+        </select>
+        <select id="status">
+          <option value="">All status</option>
+          <option value="open">Open</option>
+          <option value="answered">Answered</option>
+          <option value="closed">Closed</option>
+        </select>
+        <select id="category">
+          <option value="">All categories</option>
+          <option value="feedback">Feedback</option>
+          <option value="feature">Feature request</option>
+          <option value="question">Question</option>
+        </select>
+        <label class="check"><input type="checkbox" id="pending-replies" /> Pending replies only</label>
+        <label class="check"><input type="checkbox" id="edit-pending" /> Edits pending only</label>
+        <button type="button" id="visitor-filter" hidden></button>
+        <span id="counts"></span>
+      </section>
+
+      <p id="message" role="status"></p>
+
+      <div class="layout">
+        <section>
+          <table>
+            <thead>
+              <tr><th>#</th><th>Created</th><th>Visibility</th><th>Status</th><th>Category</th><th>Title</th><th>Name</th><th>Email</th><th>Replies</th></tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+          <nav class="pager">
+            <button type="button" id="prev">← Previous</button>
+            <span id="pageinfo"></span>
+            <button type="button" id="next">Next →</button>
+          </nav>
+        </section>
+
+        <section id="detail" hidden>
+          <h2 id="d-title"></h2>
+          <dl id="d-meta"></dl>
+          <h3>Message</h3>
+          <p id="d-message" class="text"></p>
+          <p id="d-link"></p>
+          <div id="d-draft" hidden>
+            <h3>Proposed edit (not public until approved)</h3>
+            <dl id="d-draft-meta"></dl>
+            <p id="d-draft-message" class="text"></p>
+            <div class="actions">
+              <button type="button" id="approve-edit">Approve edit</button>
+              <button type="button" id="reject-edit">Reject edit</button>
+            </div>
+          </div>
+          <div class="actions" id="d-visitor" hidden>
+            <button type="button" id="show-visitor"></button>
+            <button type="button" id="revoke-visitor" class="danger">Revoke this visitor's sessions…</button>
+          </div>
+
+          <div class="actions">
+            <button type="button" data-action="approve">Approve</button>
+            <button type="button" data-action="reject">Reject</button>
+            <button type="button" data-action="close">Close</button>
+            <button type="button" data-action="reopen">Reopen</button>
+            <button type="button" id="clear-ticket-name" hidden>Clear name</button>
+            <button type="button" id="delete" class="danger">Delete permanently…</button>
+          </div>
+
+          <h3>Public answer</h3>
+          <p class="warning">This answer is shown publicly once the ticket is published. Do not include the
+            submitter's email address, names or other personal or confidential data.</p>
+          <textarea id="answer" maxlength="8000" rows="8"></textarea>
+          <div class="actions">
+            <button type="button" id="save-answer">Save answer</button>
+            <button type="button" id="remove-answer">Remove answer</button>
+          </div>
+
+          <h3 id="d-discussion-title">Discussion</h3>
+          <div id="d-comments"></div>
+          <h3>New admin reply</h3>
+          <p class="warning">Replies are public immediately and marked as OpenInvoiceXML. Do not include email addresses,
+            names or other personal or confidential data.</p>
+          <textarea id="reply" maxlength="2000" rows="4"></textarea>
+          <div class="actions">
+            <button type="button" id="post-reply">Post reply (published immediately)</button>
+          </div>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

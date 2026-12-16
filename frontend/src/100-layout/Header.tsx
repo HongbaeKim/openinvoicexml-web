@@ -12,15 +12,19 @@ export function Header(): JSX.Element {
   const { lang, setLang } = useLanguage();
   const { t } = useTranslation(headerDict);
   const here = currentPath();
-  const navLink = (href: string, label: string): JSX.Element => (
-    <Link
-      href={href}
-      aria-current={here === href ? "page" : undefined}
-      className={`no-underline hover:underline ${here === href ? "font-semibold text-text" : "text-text-muted hover:text-text"}`}
-    >
-      {label}
-    </Link>
-  );
+  // section = true: also current on every sub-page (e.g. /feedback/new, /feedback/mine, /feedback/12).
+  const navLink = (href: string, label: string, section = false): JSX.Element => {
+    const current = here === href || (section && here.startsWith(`${href}/`));
+    return (
+      <Link
+        href={href}
+        aria-current={current ? "page" : undefined}
+        className={`no-underline hover:underline ${current ? "font-semibold text-text" : "text-text-muted hover:text-text"}`}
+      >
+        {label}
+      </Link>
+    );
+  };
 
   return (
     <header className="border-b border-border">
@@ -39,6 +43,7 @@ export function Header(): JSX.Element {
         >
           {navLink("/invoicing", t.create)}
           {navLink("/validate", t.validate)}
+          {navLink("/feedback", t.feedback, true)}
         </nav>
         <div className="flex items-center gap-1 text-xs" role="group" aria-label="Language">
           <button

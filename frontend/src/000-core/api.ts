@@ -119,3 +119,210 @@ export async function postBytes(
     return { kind: "network-error" };
   }
 }
+
+// 20: public ticket system. Public reads never contain the email (the backend reads a view without it).
+export type TicketCategory = "feedback" | "feature" | "question";
+export type TicketStatus = "open" | "answered" | "closed";
+
+export interface TicketListItem {
+  id: number;
+  title: string;
+  category: TicketCategory;
+  status: TicketStatus;
+  published_at: string;
+  answered: boolean;
+  excerpt: string;
+  reply_count: number;
+  display_name: string | null; // 23: null = "Anonym" / "Anonymous"
+  deleted: boolean; // 24: deleted by its author (others' replies kept)
+}
+
+export interface TicketList {
+  items: TicketListItem[];
+  total: number;
+  page: number;
+  pageSize: number;
+}
+
+export interface Ticket {
+  id: number;
+  title: string;
+  category: TicketCategory;
+  message: string;
+  status: TicketStatus;
+  answer: string | null;
+  answered_at: string | null;
+  published_at: string;
+  closed_at: string | null;
+  reply_count: number;
+  display_name: string | null;
+  edited_at: string | null; // 24
+  deleted: boolean; // 24
+  comments: TicketComment[]; // first page, oldest first
+}
+
+/** 22: a published reply. No name, no email: "admin" replies are shown as OpenInvoiceXML. */
+export interface TicketComment {
+  id: number;
+  author: "public" | "admin";
+  message: string;
+  created_at: string;
+  display_name: string | null; // always null for admin replies
+  edited_at: string | null; // 24
+}
+
+export interface NewCommentPayload {
+  message: string;
+  display_name: string;
+  password?: string; // 24: only without a valid session
+  remember?: boolean;
+  email: string;
+  consent: boolean;
+  website: string;
+}
+
+export interface NewTicketPayload {
+  display_name: string;
+  password?: string; // 24: only without a valid session
+  remember?: boolean;
+  title: string;
+  category: TicketCategory;
+  message: string;
+  email: string;
+  consent: boolean;
+  website: string;
+}
+
+export interface RateLimitBody {
+  recovery_id?: string; // 24: returned once, when the first post created the visitor identity
+  error: string; // "rate_limited" on 429
+  limit: string;
+  retryAfterSec: number;
+  message?: { de?: string; en?: string };
+}
+
+export async function fetchTickets(params: URLSearchParams): Promise<TicketList> {
+  const res = await fetch(`${API_BASE}/api/tickets?${params.toString()}`, { credentials: "omit" });
+  if (!res.ok) throw new Error(String(res.status));
+  return (await res.json()) as TicketList;
+}
+
+/** null = not published (or does not exist): the API answers both with the same 404. */
+export async function fetchTicket(id: number): Promise<Ticket | null> {
+  const res = await fetch(`${API_BASE}/api/tickets/${id}`, { credentials: "omit" });
+  if (res.status === 404) return null;
+  if (!res.ok) throw new Error(String(res.status));
+  return (await res.json()) as Ticket;
+}
+
+export async function submitTicket(
+  payload: NewTicketPayload,
+): Promise<{ status: number; body: Partial<RateLimitBody> & ApiResponse }> {
+  const res = await fetch(`${API_BASE}/api/tickets`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    credentials: "include", // 24: the HttpOnly session cookie (set on the first post, sent on later ones)
+    body: JSON.stringify(payload),
+  });
+  const body = (await res.json().catch(() => ({}))) as Partial<RateLimitBody> & ApiResponse;
+  return { status: res.status, body };
+}
+
+/** 22: further pages of published replies ("Load more"); null = the ticket is not public (404). */
+export async function fetchComments(ticketId: number, page: number): Promise<TicketComment[] | null> {
+  const res = await fetch(`${API_BASE}/api/tickets/${ticketId}/comments?page=${page}`, { credentials: "omit" });
+  if (res.status === 404) return null;
+  if (!res.ok) throw new Error(String(res.status));
+  return ((await res.json()) as { comments: TicketComment[] }).comments;
+}
+
+export async function submitComment(
+  ticketId: number,
+  payload: NewCommentPayload,
+): Promise<{ status: number; body: Partial<RateLimitBody> & ApiResponse }> {
+  const res = await fetch(`${API_BASE}/api/tickets/${ticketId}/comments`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    credentials: "include", // 24: the HttpOnly session cookie (set on the first post, sent on later ones)
+    body: JSON.stringify(payload),
+  });
+  const body = (await res.json().catch(() => ({}))) as Partial<RateLimitBody> & ApiResponse;
+  return { status: res.status, body };
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// 24: visitor identity and "my posts". All with credentials (the HttpOnly session cookie; JS never sees it).
+// ---------------------------------------------------------------------------------------------------------------
+
+export interface SessionState {
+  signedIn: boolean;
+  remember?: boolean;
+  idleExpiresAt?: string;
+  absoluteExpiresAt?: string;
+}
+
+export interface OwnTicket {
+  id: number;
+  title: string;
+  message: string;
+  category: TicketCategory;
+  display_name: string | null;
+  visibility: "pending" | "published" | "rejected";
+  status: TicketStatus;
+  created_at: string;
+  edited_at: string | null;
+  edit_pending: boolean;
+  pending_title: string | null;
+  pending_message: string | null;
+  pending_display_name: string | null;
+  answered: boolean;
+}
+
+export interface OwnReply {
+  id: number;
+  ticket_id: number;
+  ticket_title: string;
+  ticket_deleted: boolean;
+  message: string;
+  display_name: string | null;
+  visibility: "pending" | "published" | "rejected";
+  created_at: string;
+  edited_at: string | null;
+  edit_pending: boolean;
+  pending_message: string | null;
+  pending_display_name: string | null;
+}
+
+export interface OwnPage {
+  tickets: OwnTicket[];
+  comments: OwnReply[];
+  totalTickets: number;
+  totalComments: number;
+  page: number;
+  pageSize: number;
+}
+
+export type OwnerResult = { status: number; body: Record<string, unknown> };
+
+/** Credentialed call to an ownership endpoint; never throws on HTTP errors (network errors do throw). */
+export async function ownerCall(method: "GET" | "POST", path: string, body?: unknown): Promise<OwnerResult> {
+  const res = await fetch(`${API_BASE}${path}`, {
+    method,
+    credentials: "include",
+    cache: "no-store",
+    headers: body === undefined ? undefined : { "Content-Type": "application/json" },
+    body: body === undefined ? undefined : JSON.stringify(body),
+  });
+  const data = (await res.json().catch(() => ({}))) as Record<string, unknown>;
+  return { status: res.status, body: data };
+}
+
+export const fetchSession = async (): Promise<SessionState> => {
+  const r = await ownerCall("GET", "/api/tickets/session");
+  return r.status === 200 ? (r.body as unknown as SessionState) : { signedIn: false };
+};
+
+export const fetchOwnMarks = async (ticketId: number): Promise<{ ticket: boolean; comments: number[] }> => {
+  const r = await ownerCall("GET", `/api/tickets/${ticketId}/own`);
+  return r.status === 200 ? (r.body as unknown as { ticket: boolean; comments: number[] }) : { ticket: false, comments: [] };
+};

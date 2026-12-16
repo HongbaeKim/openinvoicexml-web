@@ -23,6 +23,8 @@ export const appDict: Record<
     buildDescription: string;
     shareNeeds: string;
     faqHeading: string;
+    faqMore: string;
+    faqMoreLink: string;
   }
 > = {
   de: {
@@ -47,6 +49,8 @@ export const appDict: Record<
     buildDescription: "Mit OpenInvoiceXML entwickeln",
     shareNeeds: "Teile deine Integrationswünsche →",
     faqHeading: "Häufige Fragen",
+    faqMore: "Deine Frage ist nicht dabei?",
+    faqMoreLink: "Feedback & Fragen →",
   },
   en: {
     metaTitle: "openinvoicexml — German e-invoicing, open source",
@@ -70,5 +74,7 @@ export const appDict: Record<
     buildDescription: "Build with OpenInvoiceXML",
     shareNeeds: "Share your needs →",
     faqHeading: "FAQ",
+    faqMore: "Your question isn't here?",
+    faqMoreLink: "Feedback & questions →",
   },
 };

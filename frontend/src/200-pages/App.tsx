@@ -93,6 +93,12 @@ export function App(): JSX.Element {
         <section>
           <h2 className="mb-4 text-xl text-text">{t.faqHeading}</h2>
           <Faq />
+          <p className="mt-4 text-sm">
+            {t.faqMore}{" "}
+            <Link className="text-accent no-underline hover:underline" href="/feedback">
+              {t.faqMoreLink}
+            </Link>
+          </p>
         </section>
       </main>
 

@@ -6,6 +6,7 @@ export const footerDict: Record<
     privacy: string;
     impressum: string;
     changelog: string;
+    feedback: string;
     project: string;
     license: string;
     github: string;
@@ -23,6 +24,7 @@ export const footerDict: Record<
     privacy: "Datenschutz",
     impressum: "Impressum",
     changelog: "Versionsverlauf",
+    feedback: "Feedback & Fragen",
     project: "Projekt",
     license: "Lizenz",
     github: "GitHub",
@@ -39,6 +41,7 @@ export const footerDict: Record<
     privacy: "Privacy",
     impressum: "Impressum",
     changelog: "Changelog",
+    feedback: "Feedback & questions",
     project: "Project",
     license: "License",
     github: "GitHub",

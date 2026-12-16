@@ -63,6 +63,15 @@ export function Privacy(): JSX.Element {
         </section>
 
         <section>
+          <h2 className="mb-4 text-xl text-text">{t.ticketsHeading}</h2>
+          {t.tickets.map((paragraph) => (
+            <p key={paragraph} className="mb-3">
+              {paragraph}
+            </p>
+          ))}
+        </section>
+
+        <section>
           <h2 className="mb-4 text-xl text-text">{t.whyHeading}</h2>
           <p>
             {t.why.before}

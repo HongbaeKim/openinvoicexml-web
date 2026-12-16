@@ -6,7 +6,7 @@ import {
   type JSX,
   type MouseEvent,
 } from "react";
-import { routes } from "./routes";
+import { routes, ticketRoute, TICKET_PATH_RE } from "./routes";
 
 const NAVIGATE_EVENT = "oix-navigate";
 
@@ -84,7 +84,7 @@ function NotFound(): JSX.Element {
 
 export function Router(): JSX.Element {
   const path = usePath();
-  const route = routes[path];
+  const route = routes[path] ?? (TICKET_PATH_RE.test(path) ? ticketRoute : undefined);
 
   useEffect(() => {
     if (route) setRobots(route.noindex === true);

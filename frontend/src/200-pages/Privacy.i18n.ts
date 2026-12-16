@@ -18,6 +18,8 @@ export const privacyDict: Record<
     invoiceCheck: string[];
     uploadCheckHeading: string;
     uploadCheck: string[];
+    ticketsHeading: string;
+    tickets: string[];
     whyHeading: string;
     why: { before: string; email: string; after: string };
     whereStoredHeading: string;
@@ -42,10 +44,10 @@ export const privacyDict: Record<
   de: {
     metaTitle: "Datenschutz — openinvoicexml",
     metaDescription:
-      "Datenschutzhinweise für openinvoicexml: Beta-Anmeldung, Entwickler-Feedback und die optionale Rechnungsprüfung gemäß Art. 13 DSGVO.",
+      "Datenschutzhinweise für openinvoicexml: Beta-Anmeldung, Entwickler-Feedback, Tickets (Feedback & Fragen) und die optionale Rechnungsprüfung gemäß Art. 13 DSGVO.",
     heading: "Datenschutzhinweis",
     intro:
-      "Diese Seite erklärt, was mit deinen Daten passiert, wenn du die Seite nutzt, dich zum openinvoicexml Beta-Programm oder über das Entwickler-Feedback-Formular anmeldest oder eine Rechnung prüfen lässt, gemäß Art. 13 DSGVO.",
+      "Diese Seite erklärt, was mit deinen Daten passiert, wenn du die Seite nutzt, dich zum openinvoicexml Beta-Programm oder über das Entwickler-Feedback-Formular anmeldest, ein Ticket unter „Feedback & Fragen“ sendest oder eine Rechnung prüfen lässt, gemäß Art. 13 DSGVO.",
     whoResponsibleHeading: "Wer verantwortlich ist",
     whoResponsible: {
       before:
@@ -77,6 +79,15 @@ export const privacyDict: Record<
       "Eine Rechnungsdatei enthält in der Regel personenbezogene Daten beider Seiten, zum Beispiel Namen, Anschriften, USt-IdNr., Kontaktdaten und Bankverbindungen von Rechnungssteller und Rechnungsempfänger, auch wenn die Rechnung nicht von dir stammt. Bitte lade nur Dateien hoch, die du zu diesem Zweck verwenden darfst.",
       "Zweck ist ausschließlich die von dir angeforderte Prüfung und die Anzeige des Berichts; Rechtsgrundlage ist die Durchführung dieser Prüfung (Art. 6 Abs. 1 lit. b DSGVO). Die Datei wird nur im Arbeitsspeicher des Servers verarbeitet, nicht absichtlich dauerhaft gespeichert (tmpfs) und unmittelbar nach der Prüfung gelöscht, auch bei Fehlern oder Zeitüberschreitungen. Weder die Datei noch der Bericht werden gespeichert oder protokolliert; der Bericht wird nur an deinen Browser gesendet. Die Prüfprogramme laufen auf demselben Server in Nürnberg (AlphaVPS), ohne Internetzugang. Außer dass sie auf dem Weg zu unserem Server Cloudflare passieren (siehe „Cloudflare“), werden die Daten an niemanden weitergegeben.",
       "In den Server-Protokollen erscheinen deine IP-Adresse, die Uhrzeit, die Adresse /api/validate/upload und ein kurzer Status, nie der Inhalt der Datei.",
+    ],
+    ticketsHeading: "Tickets (Feedback & Fragen)",
+    tickets: [
+      "Wenn du ein Ticket sendest, speichern wir den Titel, die Kategorie, deine Nachricht, einen optionalen Anzeigenamen, deine E-Mail-Adresse, deine Einwilligung und den Zeitpunkt. Wir prüfen jedes Ticket, bevor es erscheint. Nach der Freigabe sind Titel, Kategorie, Nachricht, dein Anzeigename (ohne Angabe „Anonym“), Status, Datum und unsere Antwort auf openinvoicexml.com/feedback für alle sichtbar. Der Anzeigename ist ein frei gewähltes Pseudonym; du musst nicht deinen echten Namen verwenden. Anzeigenamen werden nicht überprüft und sind keine bestätigte Identität. Deine E-Mail-Adresse wird nie angezeigt und nie über die Website herausgegeben; wir nutzen sie nur für Rückfragen zu deinem Ticket und um Widerrufs- oder Löschanfragen zuzuordnen.",
+      "Rechtsgrundlage für die Veröffentlichung von Titel, Nachricht und Anzeigename ist deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO), die du jederzeit per E-Mail an contact@openinvoicexml.com widerrufen kannst; das veröffentlichte Ticket wird dann gelöscht oder seine Nachricht durch „[auf Wunsch entfernt]“ ersetzt; einen Anzeigenamen entfernen wir auf Wunsch auch allein. Für die E-Mail-Adresse sind es die Bearbeitung deines Anliegens (Art. 6 Abs. 1 lit. b DSGVO) und unser berechtigtes Interesse, Rückfragen stellen und Anfragen zuordnen zu können (Art. 6 Abs. 1 lit. f DSGVO).",
+      "Speicherdauer: Die E-Mail-Adresse löschen wir 6 Monate nach Abschluss des Tickets, spätestens aber 12 Monate nach dem Absenden, auch wenn das Ticket noch offen oder beantwortet ist. Nicht freigegebene und abgelehnte Tickets löschen wir 30 Tage nach dem Absenden. Freigegebene Tickets mit unserer Antwort bleiben als öffentliche Wissenssammlung bestehen, bis du deine Einwilligung widerrufst oder wir die Sammlung einstellen.",
+      "Antworten auf Tickets: Wenn du auf ein veröffentlichtes Ticket antwortest, speichern wir deine Antwort, einen optionalen Anzeigenamen, deine E-Mail-Adresse, deine Einwilligung und den Zeitpunkt. Wir prüfen jede Antwort, bevor sie erscheint; nach der Freigabe sind Antwort, Anzeigename (ohne Angabe „Anonym“) und Datum unter dem Ticket für alle sichtbar, deine E-Mail-Adresse nie. Es gelten dieselben Rechtsgrundlagen und Speicherfristen wie für Tickets: die E-Mail-Adresse löschen wir 6 Monate nach Abschluss des Tickets, spätestens 12 Monate nach dem Absenden; nicht freigegebene und abgelehnte Antworten löschen wir nach 30 Tagen; veröffentlichte Antworten bleiben mit ihrem Ticket bestehen. Wird ein Ticket gelöscht, werden auch alle seine Antworten gelöscht.",
+      "Besucherprofil und Anmeldung: Mit deinem ersten Ticket oder deiner ersten Antwort legst du einmalig ein Verwaltungspasswort fest. Dabei entsteht ein pseudonymes Besucherprofil, das alle deine Beiträge verknüpft, damit du sie später bearbeiten oder löschen kannst. Wir speichern dafür nur einen gesalzenen scrypt-Hashwert des Passworts und einen Hashwert deiner Wiederherstellungs-ID (die ID zeigen wir dir nur einmal an); das Profil enthält keine E-Mail-Adresse, keinen Namen und keine IP-Adresse. Die Administration kann sehen, welche Beiträge zum selben Profil gehören, aber weder dein Passwort noch deine Wiederherstellungs-ID. Bearbeitungen werden erneut geprüft; bis dahin bleibt die freigegebene Fassung sichtbar. Löschst du ein Ticket, auf das andere geantwortet haben oder das wir beantwortet haben, entfernen wir deinen Text, deinen Namen, deine E-Mail-Adresse, die Verknüpfung mit deinem Profil und deine eigenen Antworten darin; die Antworten anderer bleiben unter einem Hinweis „vom Verfasser gelöscht“ erhalten. Anmeldungen löschen wir 7 Tage nach ihrem Ablauf, ein Profil ohne Beiträge und ohne Anmeldung nach 12 Monaten, nicht geprüfte Änderungen nach 30 Tagen. Die Zuordnung hängt nicht von deiner E-Mail-Adresse ab; deren Speicherdauer bleibt unverändert. Nach Ablauf der Anmeldung meldest du dich mit Wiederherstellungs-ID und Passwort wieder an. Hast du beides verloren, kannst du ein neues Besucherprofil anlegen oder uns kontaktieren; deine bisherigen Beiträge bleiben bestehen. Rechtsgrundlage ist die Bereitstellung der von dir genutzten Verwaltungsfunktion (Art. 6 Abs. 1 lit. b DSGVO).",
+      "Missbrauchsschutz: Pro Anschluss und pro E-Mail-Adresse kann nur eine begrenzte Zahl von Tickets und Antworten gesendet werden. Dafür speichern wir statt deiner IP-Adresse nur einen mit einem geheimen Schlüssel berechneten Hashwert, der ohne diesen Schlüssel nicht auf die IP-Adresse zurückgeführt werden kann, und löschen ihn nach 24 Stunden. Rechtsgrundlage ist unser berechtigtes Interesse am Schutz vor Missbrauch (Art. 6 Abs. 1 lit. f DSGVO). In den Server-Protokollen erscheinen bei Tickets und Antworten weder Inhalte noch E-Mail-Adressen noch Suchbegriffe.",
     ],
     whyHeading: "Warum, und auf welcher Rechtsgrundlage",
     why: {
@@ -110,7 +121,7 @@ export const privacyDict: Record<
     ],
     deviceHeading: "Daten auf deinem Gerät",
     device:
-      "Die Seite speichert in deinem Browser (localStorage) nur deine Spracheinstellung und, falls du sie wählst, die Einstellung zur zusätzlichen Prüfung von Rechnungen. Diese Werte werden nicht an uns gesendet. Rechnungsentwürfe speichert die Seite nicht im Browser: Ein Entwurf ist eine JSON-Datei, die du selbst herunterlädst und aufbewahrst.",
+      "Die Seite speichert in deinem Browser (localStorage) nur deine Spracheinstellung und, falls du sie wählst, die Einstellung zur zusätzlichen Prüfung von Rechnungen. Diese Werte werden nicht an uns gesendet. Rechnungsentwürfe speichert die Seite nicht im Browser: Ein Entwurf ist eine JSON-Datei, die du selbst herunterlädst und aufbewahrst. Wenn du ein Ticket oder eine Antwort sendest oder dich unter „Meine Beiträge“ anmeldest, setzt api.openinvoicexml.com ein technisch notwendiges Cookie „oix_session“ (HttpOnly, nur für diese Funktion). Es enthält nur ein zufälliges Anmelde-Token, kein Tracking. Hast du „1 Jahr angemeldet lassen“ gewählt, gilt es ein Jahr ab der Anmeldung; sonst endet es mit dem Schließen des Browsers. Ob eine Anmeldung gültig ist, entscheidet unser Server; du beendest sie mit „Abmelden“. Für dieses Cookie ist keine Einwilligung nötig, weil es für die von dir gewünschte Funktion unbedingt erforderlich ist (§ 25 Abs. 2 Nr. 2 TDDDG).",
     yourRightsHeading: "Deine Rechte",
     rightsIntro: "Nach der DSGVO hast du das Recht:",
     rights: [
@@ -134,10 +145,10 @@ export const privacyDict: Record<
   en: {
     metaTitle: "Privacy — openinvoicexml",
     metaDescription:
-      "Privacy notice for openinvoicexml: beta signup, developer feedback and the optional invoice check, in line with Art. 13 GDPR.",
+      "Privacy notice for openinvoicexml: beta signup, developer feedback, tickets (feedback & questions) and the optional invoice check, in line with Art. 13 GDPR.",
     heading: "Privacy notice",
     intro:
-      "This page explains what happens to your data when you use this site, sign up through the openinvoicexml beta program or developer feedback form, or have an invoice checked, in line with Art. 13 GDPR.",
+      "This page explains what happens to your data when you use this site, sign up through the openinvoicexml beta program or developer feedback form, send a ticket under “Feedback & questions”, or have an invoice checked, in line with Art. 13 GDPR.",
     whoResponsibleHeading: "Who's responsible",
     whoResponsible: {
       before: "See the ",
@@ -170,6 +181,15 @@ export const privacyDict: Record<
       "The only purpose is the check you asked for and showing you the report; the legal basis is carrying out that check (Art. 6(1)(b) GDPR). The file is processed only in the server's memory, not intentionally persisted to storage (tmpfs), and deleted right after the check, including after errors or timeouts. Neither the file nor the report is stored or logged; the report is only sent to your browser. The validators run on the same server in Nuremberg (AlphaVPS), with no internet access. Apart from passing through Cloudflare on the way to our server (see \"Cloudflare\"), the data isn't shared with anyone.",
       "The server logs contain your IP address, the time, the address /api/validate/upload and a short status, never the file's content.",
     ],
+    ticketsHeading: "Tickets (feedback & questions)",
+    tickets: [
+      "When you send a ticket, we store the title, the category, your message, an optional display name, your email address, your consent and the time. We review every ticket before it appears. Once approved, the title, category, message, your display name (or “Anonymous” if none), status, date and our answer are visible to everyone at openinvoicexml.com/feedback. The display name is a pseudonym of your choice; you don't have to use your real name. Display names are not verified and are not a confirmed identity. Your email address is never shown and never handed out through the website; we only use it for follow-up questions about your ticket and to match withdrawal or deletion requests.",
+      "The legal basis for publishing the title, message and display name is your consent (Art. 6 (1) (a) GDPR), which you can withdraw at any time by email to contact@openinvoicexml.com; the published ticket is then deleted or its message replaced by \"[removed on request]\"; on request we also remove just the display name. For the email address, it is handling your request (Art. 6 (1) (b) GDPR) and our legitimate interest in asking follow-up questions and matching requests (Art. 6 (1) (f) GDPR).",
+      "Retention: we delete the email address 6 months after the ticket is closed, and no later than 12 months after it was sent, even if the ticket is still open or answered. Tickets that are not approved or are rejected are deleted 30 days after they were sent. Approved tickets with our answer remain as a public knowledge base until you withdraw your consent or we discontinue it.",
+      "Replies to tickets: when you reply to a published ticket, we store your reply, an optional display name, your email address, your consent and the time. We review every reply before it appears; once approved, the reply, the display name (or “Anonymous” if none) and its date are visible to everyone under the ticket, your email address never. The same legal bases and retention periods as for tickets apply: we delete the email address 6 months after the ticket is closed, no later than 12 months after the reply was sent; replies that are not approved or are rejected are deleted after 30 days; published replies remain with their ticket. When a ticket is deleted, all its replies are deleted too.",
+      "Visitor identity and sign-in: with your first ticket or reply you set a management password once. This creates a pseudonymous visitor identity that links all your posts, so you can edit or delete them later. For this we store only a salted scrypt hash of the password and a hash of your recovery ID (we show you the ID only once); the identity contains no email address, no name and no IP address. The administration can see which posts belong to the same identity, but neither your password nor your recovery ID. Edits are reviewed again; until then the approved version stays visible. If you delete a ticket that others replied to or that we answered, we remove your text, name, email address, the link to your identity and your own replies in it; other people's replies remain under a “deleted by its author” notice. We delete sign-ins 7 days after they expire, an identity without posts and without sign-in after 12 months, and unreviewed edits after 30 days. The link to your posts does not depend on your email address; its retention period is unchanged. After the sign-in expires, you sign in again with your recovery ID and password. If you have lost both, you can create a new visitor identity or contact us; your earlier posts remain. The legal basis is providing the management feature you use (Art. 6 (1) (b) GDPR).",
+      "Abuse protection: only a limited number of tickets and replies can be sent per connection and per email address. For this we store, instead of your IP address, only a hash computed with a secret key, which cannot be traced back to the IP address without that key, and delete it after 24 hours. The legal basis is our legitimate interest in preventing abuse (Art. 6 (1) (f) GDPR). Server logs for tickets and replies contain no content, no email addresses and no search terms.",
+    ],
     whyHeading: "Why, and on what legal basis",
     why: {
       before:
@@ -201,7 +221,7 @@ export const privacyDict: Record<
     ],
     deviceHeading: "Data on your device",
     device:
-      "The site stores only your language setting and, if you choose it, the setting for the additional invoice check in your browser (localStorage). These values are not sent to us. The site does not store invoice drafts in the browser: a draft is a JSON file that you download and keep yourself.",
+      "The site stores only your language setting and, if you choose it, the setting for the additional invoice check in your browser (localStorage). These values are not sent to us. The site does not store invoice drafts in the browser: a draft is a JSON file that you download and keep yourself. When you send a ticket or reply or sign in under “My posts”, api.openinvoicexml.com sets a strictly necessary cookie “oix_session” (HttpOnly, only for this feature). It contains only a random sign-in token, no tracking. If you chose “Keep this device signed in for 1 year”, it is valid for one year from sign-in; otherwise it ends when you close the browser. Whether a sign-in is valid is decided by our server; you end it with “Sign out”. No consent is needed for this cookie because it is strictly necessary for the feature you requested (Section 25 (2) No. 2 TDDDG).",
     yourRightsHeading: "Your rights",
     rightsIntro: "Under GDPR, you have the right to:",
     rights: [
