@@ -148,7 +148,7 @@ services:
   # frontend-build above) in addition to reverse-proxying api.openinvoicexml.com to backend.
   nginx:
     profiles: ["production"]
-    image: nginx:1.27-alpine
+    image: nginx:1.30.9-alpine@sha256:83cc137be6094da4a311e2882a048eb15d463ff06250f4c05dd611d27468bdce
     restart: unless-stopped
     # Backstop only: request bodies are kept in memory (≤ 10 MiB per upload, at most 4 uploads + 20 checks in flight);
     # measured ~8-38 MiB. oom_score_adj above postgres, as for backend and validator.
